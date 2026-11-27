@@ -1,8 +1,8 @@
 import {Request, Response} from "express";
 import {HttpStatus} from "../../../core/types/http-status";
-import {blogsRepository} from "../../../repositories/blog.repository";
+import { blogsRepository } from "../../../repositories/blogs.repository";
 
-export const updateBlogHandler = (req: Request<{id: string}>, res: Response)=> {
+export const updateBlogHandler = async (req: Request<{id: string}>, res: Response)=> {
     const errorsMessages: {message: string, field: string}[] = [];
 
     if (
@@ -40,7 +40,7 @@ export const updateBlogHandler = (req: Request<{id: string}>, res: Response)=> {
         return;
     }
 
-    const isUpdate = blogsRepository.update(req.params.id, {
+    const isUpdate = await blogsRepository.update(req.params.id, {
         name: req.body.name,
         description: req.body.description,
         websiteUrl: req.body.websiteUrl,

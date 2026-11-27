@@ -1,8 +1,8 @@
 import { Request, Response } from "express";
-import { blogsRepository } from "../../../repositories/blog.repository";
+import { blogsRepository } from "../../../repositories/blogs.repository"
 import { HttpStatus } from "../../../core/types/http-status";
 
-export const createBlogHandler = (req: Request, res: Response) =>{
+export const createBlogHandler = async (req: Request, res: Response) =>{
   let errorsMessages: { message: string; field: string }[] = [];
 
   if (
@@ -40,8 +40,7 @@ export const createBlogHandler = (req: Request, res: Response) =>{
     return;
   }
 
-  const newBlog = blogsRepository.create( {
-
+  const newBlog = await blogsRepository.create({
     name: req.body.name ?? "admin",
     description: req.body.description,
     websiteUrl: req.body.websiteUrl,

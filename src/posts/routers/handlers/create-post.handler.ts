@@ -1,9 +1,9 @@
 import { Request, Response } from "express";
-import { blogsRepository } from "../../../repositories/blog.repository";
+import { blogsRepository } from "../../../repositories/blogs.repository";
 import { HttpStatus } from "../../../core/types/http-status";
 import { postsRepository } from "../../../repositories/posts.repository";
 
-export const createPostHandler =  (req: Request, res: Response) => {
+export const createPostHandler = async (req: Request, res: Response) => {
 
     const errorsMessages: {message: string, field: string}[] = [];
 
@@ -29,7 +29,7 @@ export const createPostHandler =  (req: Request, res: Response) => {
     if(typeof req.body.blogId !== "string") {
         errorsMessages.push({message: "blogId error", field:"blogId"});
     } else {
-        const foundBlog = blogsRepository.findById(req.body.blogId);
+        const foundBlog = await blogsRepository.findById(req.body.blogId);
 
         if (!foundBlog) {
             errorsMessages.push({message: "Blog not found", field:"blogId"});
@@ -43,7 +43,7 @@ export const createPostHandler =  (req: Request, res: Response) => {
 
 
 
-    const newPost = postsRepository.create({
+    const newPost = await postsRepository.create({
 
         title: req.body.title,
         shortDescription: req.body.shortDescription,

@@ -1,9 +1,9 @@
 import { Request, Response } from "express";
 import { postsRepository } from "../../../repositories/posts.repository";
-import { blogsRepository } from "../../../repositories/blog.repository";
+import { blogsRepository } from "../../../repositories/blogs.repository";
 import { HttpStatus } from "../../../core/types/http-status";
 
-export const updatePostHandler = (req: Request <{id: string}>, res: Response) => {
+export const updatePostHandler = async (req: Request <{id: string}>, res: Response) => {
     const errorsMessages: {message: string, field: string}[] = [];
 
     if (typeof req.body.title !== "string" ||
@@ -30,7 +30,7 @@ export const updatePostHandler = (req: Request <{id: string}>, res: Response) =>
     if(typeof req.body.blogId !== "string") {
         errorsMessages.push({message: "blogId error", field: "blogId"});
     } else {
-        const foundBlog = blogsRepository.findById(req.body.blogId);
+        const foundBlog = await blogsRepository.findById(req.body.blogId);
         if (!foundBlog) {
             errorsMessages.push({message: "Blog not found", field: "blogId"});
         }
@@ -41,7 +41,7 @@ export const updatePostHandler = (req: Request <{id: string}>, res: Response) =>
         return;
     }
 
-    const isUpdate = postsRepository.update(req.params.id, {
+    const isUpdate = await postsRepository.update(req.params.id, {
 
         title: req.body.title,
         shortDescription: req.body.shortDescription,

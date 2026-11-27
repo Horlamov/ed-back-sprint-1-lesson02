@@ -5,5 +5,12 @@ export type Post = {
   content: string;
   blogId: string;
   blogName: string;
+  createdAt: string;
+};
 
+export type PostInputModel = {
+  title: string;
+  shortDescription: string;
+  content: string;
+  blogId: string;
 };
